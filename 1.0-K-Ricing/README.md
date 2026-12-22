@@ -22,6 +22,8 @@ cd Hyprland-Ricing/1.0-K-Ricing
 ./install.sh
 ```
 
+> لو لسه ما اتعملش merge لـ `main`، استخدم `git clone -b arena/7a77e040-hyprland-ricing` بدل `git clone` بس.
+
 بعدها اعمل log out واختار Hyprland من شاشة الدخول.
 
 - إعداداتك القديمة بتتنقل (مش بتتمسح) لـ `~/.config-backup/kricing-<التاريخ>/`.
@@ -76,6 +78,9 @@ hyprctl configerrors      # أخطاء في إعدادات Hyprland
 qs log -c kricing         # log الـ bar واللوحات
 qs -c kricing             # تشغيل الـ shell من الـ terminal
 ```
+
+- **ولا اختصار شغال:** Hyprland بيدخل وضع الطوارئ، و `SUPER + Q` بيفتح terminal و `SUPER + M` بيخرج.
+- **رجعك لشاشة الدخول:** دوس `Ctrl + Alt + F3` (في Toshiba ممكن تحتاج `Fn` معاهم)، ادخل بحسابك، اكتب `start-hyprland` وصوّر الأخطاء.
 
 ## الملفات
 

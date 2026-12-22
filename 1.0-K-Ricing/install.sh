@@ -54,7 +54,9 @@ if ((install_packages)); then
 
     if pacman -Qq noctalia-qs &>/dev/null; then
         warn "noctalia-qs (a Quickshell fork) is installed and conflicts with quickshell."
-        if ask "Remove noctalia-qs?"; then sudo pacman -Rns noctalia-qs; fi
+        if ask "Remove noctalia-qs?"; then
+            sudo pacman -Rns noctalia-qs || warn "Something still needs it, so it stays and K-Ricing will use it."
+        fi
     fi
 
     repo=() aur=()
