@@ -1,0 +1,29 @@
+/* Clipboard history: same look as the launcher, as a list. */
+@import "launcher.rasi"
+
+window {
+    width: 560px;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    children: [ entry ];
+}
+
+entry {
+    placeholder: "Clipboard history...";
+}
+
+listview {
+    columns: 1;
+    lines:   8;
+    spacing: 4px;
+}
+
+element {
+    padding:  7px 10px;
+    children: [ element-text ];
+}

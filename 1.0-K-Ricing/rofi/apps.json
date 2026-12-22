@@ -1,0 +1,22 @@
+{
+  "grayscale_icons": true,
+  "pinned": [
+    { "ids": ["org.prismlauncher.PrismLauncher", "prismlauncher", "minecraft-launcher", "minecraft"], "name": "Minecraft", "description": "Minecraft Java Edition (Sodium + Prism)", "icon": "minecraft", "categories": ["Games"] },
+    { "ids": ["discord", "com.discordapp.Discord", "vesktop", "dev.vencord.Vesktop", "discord-canary"], "name": "Discord", "description": "Discord Chat & Voice Client", "icon": "discord", "categories": ["Internet"] },
+    { "ids": ["mtasa*", "multitheftauto*", "*multi-theft-auto*", "*Multi Theft Auto*"], "name": "Multi Theft Auto", "description": "MTA San Andreas (Wine/Proton)", "icon": "car", "categories": ["Games"] },
+    { "ids": ["kitty"], "name": "Kitty Terminal", "description": "Fast GPU-Accelerated Terminal", "icon": "terminal", "categories": ["System", "Development"] },
+    { "ids": ["firefox", "org.mozilla.firefox"], "name": "Firefox", "description": "Web Browser (Fast & Private)", "icon": "firefox", "categories": ["Internet"] },
+    { "ids": ["code", "code-oss", "visual-studio-code", "codium", "vscodium"], "name": "VS Code", "description": "Visual Studio Code - Editor", "icon": "vscode", "categories": ["Development"] },
+    { "ids": ["cachyos-hello", "org.cachyos.hello", "CachyOS-Hello", "org.cachyos.Hello"], "name": "CachyOS Hello", "description": "System Welcome & Tweaks", "icon": "cachyos", "categories": ["System"] },
+    { "ids": ["thunar", "org.xfce.thunar", "Thunar"], "name": "Files (Thunar)", "description": "File Manager", "icon": "folder", "categories": ["System"] },
+    { "ids": ["steam"], "name": "Steam", "description": "Gaming Client", "icon": "steam", "categories": ["Games"] },
+    { "ids": ["spotify", "com.spotify.Client", "spotify-launcher"], "name": "Spotify", "description": "Music Streaming Player", "icon": "spotify", "categories": ["Media"] },
+    { "ids": ["btop"], "name": "System Monitor (btop)", "description": "Process & Resource Monitor", "icon": "monitor", "categories": ["System"] },
+    { "ids": ["kricing-settings"], "name": "Settings", "description": "CachyOS Configuration", "icon": "settings", "categories": ["System"] }
+  ],
+  "hidden": [
+    "avahi-discover", "bssh", "bvnc", "qv4l2", "qvidcap", "lstopo", "xgps", "xgpsspeed",
+    "cmake-gui", "electron*", "thunar-bulk-rename", "thunar-settings", "rofi*", "kitty-open",
+    "org.freedesktop.Xwayland", "uuctl"
+  ]
+}
