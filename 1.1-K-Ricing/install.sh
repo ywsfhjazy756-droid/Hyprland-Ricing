@@ -20,7 +20,7 @@ PACKAGES=(
     cliphist wl-clipboard grim slurp brightnessctl playerctl libnotify
     networkmanager bluez bluez-utils pipewire pipewire-pulse wireplumber
     upower power-profiles-daemon pacman-contrib pciutils glib2
-    python imagemagick papirus-icon-theme libxcursor momoisay
+    python imagemagick papirus-icon-theme libxcursor ncurses
     ttf-jetbrains-mono-nerd inter-font noto-fonts noto-fonts-emoji
 )
 
@@ -76,7 +76,9 @@ if ((install_packages)); then
         helper=$(command -v paru || command -v yay || true)
         if [[ -n $helper ]]; then
             say "Installing from the AUR: ${aur[*]}"
-            "$helper" -S --needed "${aur[@]}"
+            # One bad AUR name must never abort the whole install
+            "$helper" -S --needed "${aur[@]}" ||
+                warn "AUR install failed for: ${aur[*]} — continuing without it."
         else
             warn "Not in the repositories, install them yourself: ${aur[*]}"
         fi
@@ -136,6 +138,21 @@ for wallpaper in "$ROOT"/assets/wallpapers/*; do
 done
 cp "$ROOT/desktop/kricing-settings.desktop" "$DATA/applications/"
 ln -sfn "$CONFIG/hypr/scripts/momoi-dance" "$HOME/.local/bin/momoi-dance"
+
+# momoisay (the talking cat in the widgets) is not packaged: build it from source.
+# The widgets fall back to momoi-dance if this fails, so it is only a warning.
+if ! command -v momoisay >/dev/null; then
+    mtmp=$(mktemp -d)
+    if command -v git >/dev/null && command -v make >/dev/null && command -v cc >/dev/null &&
+        git clone -q --depth 1 https://github.com/Mon4sm/momoisay.git "$mtmp/src" &&
+        make -C "$mtmp/src" >/dev/null 2>&1 &&
+        install -m755 "$mtmp/src/momoisay" "$HOME/.local/bin/momoisay"; then
+        say "Built momoisay from source"
+    else
+        warn "Could not build momoisay (needs git, a C compiler and ncurses: sudo pacman -S base-devel ncurses). The widgets will use momoi-dance instead."
+    fi
+    rm -rf "$mtmp"
+fi
 command -v fc-cache >/dev/null && fc-cache -f "$DATA/fonts" >/dev/null
 
 # Files the configs include before the shell has generated them
