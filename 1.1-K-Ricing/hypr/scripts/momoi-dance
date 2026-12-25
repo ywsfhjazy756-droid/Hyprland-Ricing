@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# momoi-dance [message]  -  a dancing pixel-art buddy for your terminal (kitty).
+# Press any key to leave.
+message=${*:-${MOMOI_MSG:-Hello Youssef Hegazy}}
+gif=${MOMOI_GIF:-${XDG_DATA_HOME:-$HOME/.local/share}/kricing/momoi/dance.gif}
+
+if [[ -z $KITTY_WINDOW_ID ]] || ! command -v kitten >/dev/null; then
+    echo "momoi-dance needs the kitty terminal." >&2
+    exit 1
+fi
+[[ -r $gif ]] || { echo "momoi-dance: missing $gif (run install.sh)" >&2; exit 1; }
+
+cleanup() {
+    kitten icat --clear --stdin=no >/dev/tty
+    printf '\e[?25h\e[2J\e[H'
+}
+
+draw() {
+    local rows cols height width column line
+    read -r rows cols < <(stty size </dev/tty)
+    printf '\e[?25l\e[2J\e[H~ | momoi-dance\n'
+    height=$((rows - 2))
+    ((height > 22)) && height=22
+    ((height < 6)) && height=6
+    width=$((height * 2 * 448 / 480)) # the GIF is 448x480, cells are ~1:2
+    ((width > cols - 4)) && width=$((cols - 4))
+    kitten icat --clear --stdin=no --transfer-mode=stream --loop=-1 --align=left \
+        --place="${width}x${height}@1x1" "$gif" >/dev/tty
+
+    # speech bubble, to the upper right of the dancer (under her if it won't fit)
+    local text=" $message " bar
+    printf -v bar '%*s' "${#text}" ''
+    bar=${bar// /─}
+    column=$((width + 2))
+    line=3
+    if ((column + ${#text} + 2 > cols)); then
+        column=2
+        line=$((height + 1))
+    fi
+    printf '\e[%d;%dH╭%s╮' "$line" "$column" "$bar"
+    printf '\e[%d;%dH│%s│' $((line + 1)) "$column" "$text"
+    printf '\e[%d;%dH╰%s╯' $((line + 2)) "$column" "$bar"
+    if ((column > 2)); then
+        printf '\e[%d;%dH╱' $((line + 3)) $((column + 1))
+        printf '\e[%d;%dH╱' $((line + 4)) "$column"
+    fi
+}
+
+trap cleanup EXIT
+trap 'exit 130' INT TERM
+trap draw WINCH
+draw
+# read is interrupted by a resize (status > 128): just wait again
+while true; do
+    read -rsn1 </dev/tty && break
+    (($? > 128)) || break
+done

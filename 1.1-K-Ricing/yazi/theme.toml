@@ -1,0 +1,35 @@
+# K-Ricing · monochrome yazi (follows the terminal palette)
+[mgr]
+cwd = { fg = "white", bold = true }
+find_keyword = { fg = "white", bold = true, underline = true }
+find_position = { fg = "gray", italic = true }
+marker_copied = { fg = "lightgreen", bg = "lightgreen" }
+marker_cut = { fg = "lightred", bg = "lightred" }
+marker_marked = { fg = "white", bg = "white" }
+marker_selected = { fg = "gray", bg = "gray" }
+border_style = { fg = "darkgray" }
+
+[tabs]
+active = { fg = "black", bg = "white", bold = true }
+inactive = { fg = "gray", bg = "darkgray" }
+
+[mode]
+normal_main = { fg = "black", bg = "white", bold = true }
+normal_alt = { fg = "white", bg = "darkgray" }
+select_main = { fg = "black", bg = "gray", bold = true }
+select_alt = { fg = "white", bg = "darkgray" }
+unset_main = { fg = "black", bg = "lightred", bold = true }
+unset_alt = { fg = "white", bg = "darkgray" }
+
+[which]
+cand = { fg = "white" }
+desc = { fg = "gray" }
+
+[filetype]
+rules = [
+  { mime = "**/image/*", fg = "gray" },
+  { mime = "**/{audio,video}/*", fg = "gray" },
+  { url = "*", is = "orphan", bg = "red" },
+  { url = "*", is = "exec", fg = "lightgreen" },
+  { url = "*/", fg = "white", bold = true },
+]

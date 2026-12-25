@@ -1,0 +1,11 @@
+/* Fallback colours. The shell overrides them from the wallpaper
+ * in ~/.local/state/kricing/rofi-colors.rasi */
+* {
+    bg:            #141414f2;
+    surface:       #222222d9;
+    surface-hi:    #343434f2;
+    fg:            #eeeeeeff;
+    fg-dim:        #9a9a9aff;
+    border:        #ffffff17;
+    border-strong: #ffffff66;
+}
