@@ -1,0 +1,73 @@
+pragma Singleton
+import Quickshell
+import QtQuick
+
+// Nerd Font glyphs (JetBrainsMono Nerd Font) used across the shell.
+Singleton {
+    function g(code: int): string {
+        return String.fromCodePoint(code);
+    }
+
+    readonly property string bell: g(0xf009a)
+    readonly property string bellOff: g(0xf009b)
+    readonly property string bellOutline: g(0xf009c)
+    readonly property string wifi: g(0xf05a9)
+    readonly property string wifiOff: g(0xf05aa)
+    readonly property var wifiBars: [g(0xf092f), g(0xf091f), g(0xf0922), g(0xf0925), g(0xf0928)]
+    readonly property string ethernet: g(0xf0200)
+    readonly property string bluetooth: g(0xf00af)
+    readonly property string bluetoothOff: g(0xf00b2)
+    readonly property string bluetoothOn: g(0xf00b1)
+    readonly property var batteryLevels: [g(0xf244), g(0xf243), g(0xf242), g(0xf241), g(0xf240)]
+    readonly property string bolt: g(0xf0241)
+    readonly property string volumeHigh: g(0xf057e)
+    readonly property string volumeMedium: g(0xf0580)
+    readonly property string volumeLow: g(0xf057f)
+    readonly property string volumeMute: g(0xf075f)
+    readonly property string mic: g(0xf036c)
+    readonly property string micOff: g(0xf036d)
+    readonly property string brightness: g(0xf00e0)
+    readonly property string sun: g(0xf05a8)
+    readonly property string moon: g(0xf0594)
+    readonly property string nightLight: g(0xf00de)
+    readonly property string lock: g(0xf033e)
+    readonly property string sleep: g(0xf0904)
+    readonly property string restart: g(0xf0709)
+    readonly property string power: g(0xf0425)
+    readonly property string logout: g(0xf0343)
+    readonly property string pause: g(0xf03e6)
+    readonly property string rewind: g(0xf099b)
+    readonly property string hibernate: g(0xf0901)
+    readonly property string close: g(0xf0156)
+    readonly property string minimize: g(0xf05b0)
+    readonly property string maximize: g(0xf05af)
+    readonly property string restore: g(0xf05b2)
+    readonly property string search: g(0xf0349)
+    readonly property string cog: g(0xf0493)
+    readonly property string chip: g(0xf061a)
+    readonly property string memory: g(0xf035b)
+    readonly property string harddisk: g(0xf02ca)
+    readonly property string keyboard: g(0xf030c)
+    readonly property string info: g(0xf02fd)
+    readonly property string brush: g(0xf00e3)
+    readonly property string monitor: g(0xf0379)
+    readonly property string apps: g(0xf11d9)
+    readonly property string plus: g(0xf0415)
+    readonly property string refresh: g(0xf0450)
+    readonly property string trash: g(0xf0a7a)
+    readonly property string check: g(0xf012c)
+    readonly property string chevronDown: g(0xf0140)
+    readonly property string chevronRight: g(0xf0142)
+    readonly property string phone: g(0xf011c)
+    readonly property string mouse: g(0xf037d)
+    readonly property string headphones: g(0xf02cb)
+    readonly property string speaker: g(0xf04c3)
+    readonly property string controller: g(0xf0297)
+    readonly property string image: g(0xf02e9)
+    readonly property string translate: g(0xf05ca)
+    readonly property string rocket: g(0xf14de)
+    readonly property string eye: g(0xf0208)
+    readonly property string flash: g(0xf0241)
+    readonly property string speedometer: g(0xf04c5)
+    readonly property string signal: g(0xf04a2)
+}

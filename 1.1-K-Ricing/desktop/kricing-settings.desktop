@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=K-Ricing Settings
+GenericName=System Settings
+GenericName[ar]=إعدادات النظام
+Comment=Wi-Fi, Bluetooth, display, sound and Hyprland settings
+Exec=qs ipc -c kricing call settings open network
+Icon=preferences-system
+Terminal=false
+Categories=Settings;
+Keywords=settings;wifi;bluetooth;display;audio;اعدادات;

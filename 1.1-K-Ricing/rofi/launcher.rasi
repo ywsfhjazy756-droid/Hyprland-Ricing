@@ -1,0 +1,143 @@
+/**
+ * K-Ricing launcher: search bar, category tabs, 3x4 card grid, key hints.
+ */
+@import "colors.rasi"
+?import "~/.local/state/kricing/rofi-colors.rasi"
+
+* {
+    font:             "Inter 9";
+    background-color: transparent;
+    text-color:       @fg;
+    margin:           0;
+    padding:          0;
+    spacing:          0;
+}
+
+window {
+    transparency:     "real";
+    location:         center;
+    anchor:           center;
+    y-offset:         20px;
+    width:            716px;
+    padding:          16px;
+    background-color: @bg;
+    border:           1px;
+    border-color:     @border-strong;
+    border-radius:    12px;
+}
+
+mainbox {
+    spacing:  12px;
+    children: [ inputbar, mode-switcher, listview, textbox-footer ];
+}
+
+inputbar {
+    spacing:       10px;
+    padding:       9px 12px;
+    border:        1px;
+    border-color:  @border-strong;
+    border-radius: 9px;
+    children:      [ icon-search, entry, textbox-info ];
+}
+
+icon-search {
+    expand:         false;
+    size:           16px;
+    vertical-align: 0.5;
+    filename:       "system-search"; /* launcher.sh points this at our icon */
+}
+
+entry {
+    placeholder:       "Search applications... (e.g. minecraft, discord, terminal)";
+    placeholder-color: @fg-dim;
+    text-color:        @fg;
+    cursor-color:      @fg;
+    background-color:  transparent;
+    vertical-align:    0.5;
+    cursor:            text;
+}
+
+textbox-info {
+    expand:         false;
+    content:        "";
+    font:           "Inter 8";
+    text-color:     @fg-dim;
+    vertical-align: 0.5;
+}
+
+mode-switcher {
+    spacing: 8px;
+}
+
+button {
+    expand:           false;
+    padding:          3px 11px;
+    border:           1px;
+    border-radius:    6px;
+    border-color:     transparent;
+    background-color: @surface;
+    cursor:           pointer;
+}
+
+button selected {
+    border-color:     @border-strong;
+    background-color: @surface-hi;
+}
+
+listview {
+    columns:       3;
+    lines:         4;
+    flow:          horizontal;
+    fixed-columns: true;
+    fixed-height:  true;
+    spacing:       8px;
+    scrollbar:     false;
+    cycle:         true;
+    dynamic:       false;
+}
+
+element {
+    orientation:   horizontal;
+    spacing:       11px;
+    padding:       6px 10px;
+    border:        1px;
+    border-radius: 8px;
+    border-color:  @border;
+    cursor:        pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: @surface;
+}
+
+element selected.normal {
+    background-color: @surface-hi;
+    border-color:     @border-strong;
+}
+
+element-icon {
+    size:           28px;
+    vertical-align: 0.5;
+}
+
+element-text {
+    vertical-align: 0.5;
+    highlight:      underline;
+    text-color:     @fg;
+}
+
+element selected.normal element-text {
+    text-color: @fg;
+}
+
+textbox-footer {
+    expand:     false;
+    content:    "";
+    font:       "Inter 8";
+    text-color: @fg-dim;
+}
+
+error-message {
+    padding: 16px;
+}

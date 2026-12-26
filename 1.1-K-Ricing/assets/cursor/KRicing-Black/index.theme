@@ -1,0 +1,4 @@
+[Icon Theme]
+Name=KRicing-Black
+Comment=Black Windows-style pointer for K-Ricing (white outline so it stays visible on dark wallpapers)
+Inherits=Adwaita,hicolor
